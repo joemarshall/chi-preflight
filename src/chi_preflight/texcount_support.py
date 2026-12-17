@@ -46,8 +46,14 @@ def _find_perl(root):
     return next(iter(root.rglob("perl.exe")), None) if sys.platform == "win32" else None
 
 
-def get_texcount(log=None):
+def get_texcount(log=None,force_perl_version=False):
     """Return ([command prefix], None) ready to append texcount args to, or (None, reason)."""
+    if not force_perl_version:
+        python_exe = Path(sys.executable)
+        script_name = (Path(__file__).parent) /"texcount"/"texcount.py"
+        return [python_exe, str(script_name)], None
+
+
     log = log or (lambda msg: None)
     exe = shutil.which("texcount")
     if exe:
